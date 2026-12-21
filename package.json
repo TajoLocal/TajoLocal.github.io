@@ -1,0 +1,12 @@
+{
+  "name": "tajolocal-github-io",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tajo Local: directorio vecinal de las Vegas del Tajo",
+  "scripts": {
+    "test": "node --test",
+    "serve": "python3 -m http.server 8080"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}

@@ -39,7 +39,12 @@ const TL = (() => {
   const CATEGORIAS = Object.keys(ICONOS);   // mismo orden que arriba; "Otros" siempre la última
   // Nombres antiguos de categoría (por si quedan anuncios con ellos)
   const CAT_ANTIGUAS = { "Transporte": "Automoción y transporte" };
-  const icono = cat => ICONOS[cat] || ICONOS[CAT_ANTIGUAS[cat]] || ICONOS["Otros"];
+  const tiene = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  // Ojo: la categoría viene de la base de datos. Con ICONOS[cat] a secas, un valor como
+  // "constructor" o "__proto__" devolvería algo del prototipo y rompería el listado entero.
+  const icono = cat => tiene(ICONOS, cat) ? ICONOS[cat]
+    : tiene(CAT_ANTIGUAS, cat) ? ICONOS[CAT_ANTIGUAS[cat]]
+    : ICONOS["Otros"];
 
   // ---------- Texto ----------
   const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -49,10 +54,10 @@ const TL = (() => {
   const cats = c => String(c || "").split(",").map(x => x.trim()).filter(Boolean);
 
   // Minúsculas y sin tildes, para que "fontaneria" encuentre "Fontanería"
-  const normaliza = t => String(t == null ? "" : t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const normaliza = t => String(t == null ? "" : t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
   // ---------- Teléfono ----------
-  const limpiaTel = t => String(t || "").replace(/[^\d+]/g, "");
+  const limpiaTel = t => String(t || "").replace(/[^\d+]/g, "").replace(/(?!^)\+/g, "");
 
   // Solo números, espacios y + ( ) . -, con entre 9 y 15 cifras
   function telValido(t) {
@@ -163,9 +168,14 @@ const TL = (() => {
     d.setAttribute("aria-labelledby", "privacidad-titulo");
     d.innerHTML = `
       <h2 id="privacidad-titulo">Privacidad y condiciones de uso</h2>
-      <p>Los datos que envías (nombre o negocio, categoría, descripción y teléfono) se publican en esta web para que los vecinos puedan contactar contigo. No se usan para ningún otro fin ni se ceden a terceros.</p>
-      <p>Puedes pedir en cualquier momento que se modifique o elimine tu anuncio escribiendo al email de contacto indicado más abajo; se atenderá en un plazo máximo de 30 días. Los datos se almacenan en servidores de Supabase.</p>
       <p><strong>Responsable:</strong> Luis Gómez · <a href="mailto:${CORREO}">${CORREO}</a></p>
+      <p><strong>Qué datos y para qué.</strong> Nombre o negocio, categoría, zona, descripción, teléfono y, si los añades, un enlace y una foto. Se publican en esta web para que los vecinos puedan contactar contigo. No se usan para ningún otro fin.</p>
+      <p><strong>Base legal.</strong> Tu consentimiento (art. 6.1.a del RGPD), que das al marcar la casilla del formulario y que puedes retirar cuando quieras.</p>
+      <p><strong>Quién ve tus datos.</strong> Cualquier persona que visite la web, cuando el anuncio esté aprobado. No se ceden a terceros ni se usan para publicidad. Los datos se almacenan en Supabase, que actúa como proveedor de alojamiento; su política de privacidad indica dónde están sus servidores.</p>
+      <p><strong>Cuánto tiempo.</strong> Mientras el anuncio esté publicado. Si pides retirarlo, se borra en un plazo máximo de 30 días.</p>
+      <p><strong>Tus derechos.</strong> Puedes pedir acceso, rectificación, supresión, oposición, limitación del tratamiento o portabilidad escribiendo a ${CORREO}. También puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer">aepd.es</a>).</p>
+      <p><strong>Datos de terceros.</strong> Publica solo tu propio teléfono, o el de alguien que te haya dado permiso, y fotos sin personas que no hayan dado el suyo. Si ves un número tuyo publicado sin tu permiso, escribe al correo de contacto y se retira.</p>
+      <p><strong>Cookies.</strong> Esta web no usa cookies ni herramientas de análisis.</p>
       <p><strong>Condiciones de uso:</strong> Tajo Local es un proyecto vecinal no oficial. Los anuncios los publican los propios anunciantes: Tajo Local no se responsabiliza de los servicios anunciados ni de los acuerdos entre vecinos y anunciantes. No se admiten anuncios ilegales ni datos de terceros sin su permiso, y cualquier anuncio puede retirarse sin previo aviso.</p>
       <button class="btn" type="button">Cerrar</button>`;
     document.body.appendChild(d);
@@ -183,3 +193,6 @@ const TL = (() => {
     preparar, filtra, baraja, desplaza
   };
 })();
+
+// Solo para las pruebas con Node (tests/comun.test.js); en el navegador no hace nada
+if (typeof module !== "undefined" && module.exports) module.exports = TL;
