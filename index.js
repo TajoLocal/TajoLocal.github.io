@@ -26,13 +26,13 @@ function ficha(n) {
         : banda(cs[0])}
       <div class="etiquetas">
         ${cs.map(c => `<span class="etiqueta">${TL.esc(c)}</span>`).join("")}
-        ${n.zona ? `<span class="etiqueta zona">📍 ${TL.esc(n.zona)}</span>` : ""}
+        ${n.zona ? `<span class="etiqueta zona">${TL.esc(n.zona)}</span>` : ""}
       </div>
       <h3>${nombre}</h3>
       ${n.descripcion ? `<p>${TL.esc(n.descripcion)}</p>` : ""}
       <div class="acciones">
-        ${n.telefono ? `<a class="btn" href="tel:${TL.esc(TL.limpiaTel(n.telefono))}" aria-label="Llamar a ${nombre}">📞 Llamar</a>` : ""}
-        ${wa ? `<a class="btn wa" href="https://wa.me/${wa}?text=${encodeURIComponent("Hola, te he visto en Tajo Local.")}" target="_blank" rel="noopener noreferrer" aria-label="Enviar WhatsApp a ${nombre}">💬 WhatsApp</a>` : ""}
+        ${n.telefono ? `<a class="btn" href="tel:${TL.esc(TL.limpiaTel(n.telefono))}" aria-label="Llamar a ${nombre}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg> Llamar</a>` : ""}
+        ${wa ? `<a class="btn wa" href="https://wa.me/${wa}?text=${encodeURIComponent("Hola, te he visto en Tajo Local.")}" target="_blank" rel="noopener noreferrer" aria-label="Enviar WhatsApp a ${nombre}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 2H4a2 2 0 00-2 2v18l4-4h14a2 2 0 002-2V4a2 2 0 00-2-2z"/></svg> WhatsApp</a>` : ""}
         ${n.telefono ? `<span class="numero">${TL.esc(n.telefono)}</span>` : ""}
         ${enlace ? `<a class="enlace" href="${TL.esc(enlace)}" target="_blank" rel="noopener noreferrer nofollow ugc">${TL.esc(TL.etiquetaEnlace(enlace))}<span class="solo-lector"> (se abre en otra pestaña)</span></a>` : ""}
       </div>
@@ -141,7 +141,7 @@ function pintaChips() {
       b.type = "button";
       b.className = "chip";
       b.dataset.zona = z;
-      b.textContent = z || "📍 Toda la zona";
+      b.textContent = z || "Toda la zona";
       b.addEventListener("click", () => {
         $("filtroZona").value = z;
         reinicia();
@@ -160,3 +160,9 @@ function pintaChips() {
 pintaChips();
 
 carga();
+
+// Un logo apaisado se ve entero en la miniatura; los carteles verticales la rellenan
+$("lista").addEventListener("load", e => {
+  const i = e.target;
+  if (i.tagName === "IMG" && i.naturalHeight && i.naturalWidth / i.naturalHeight > 1.6) i.classList.add("ancha");
+}, true);
