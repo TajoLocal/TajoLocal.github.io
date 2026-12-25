@@ -212,3 +212,28 @@ dialog::backdrop { background: rgba(0,0,0,.4); }
 .hecho h2 { margin: 10px 0 8px; }
 .hecho p { color: var(--gris); margin: 0 0 6px; }
 .hecho .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+
+/* Teléfonos de interés */
+.nav-acciones { display: flex; gap: 14px; align-items: center; }
+.nav-acciones > a:not(.btn) { font-weight: 600; text-decoration: none; }
+.hero a.chip { display: inline-flex; align-items: center; text-decoration: none; }
+.urgencia { position: relative; z-index: 2; display: flex; gap: 16px; align-items: center; margin: -44px 0 12px; padding: 14px; background: #fff; border-radius: 18px; box-shadow: 0 10px 28px rgba(15,61,46,.16); }
+.urgencia p { margin: 0; font-size: .95rem; }
+.urgencia strong { display: block; font-size: 1.1rem; }
+.n112 { flex: none; padding: 10px 18px; border-radius: 12px; background: var(--fresa); color: #fff; font: 800 2rem var(--titulo); text-decoration: none; }
+.generales { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.generales a { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 10px 6px; background: var(--verde-claro); border-radius: 12px; text-decoration: none; }
+.generales b { font: 800 1.5rem var(--titulo); }
+.generales span { font-size: .8rem; color: var(--texto); }
+.municipios { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 24px; }
+.tel section { scroll-margin-top: 70px; background: #fff; border: 1px solid var(--borde); border-radius: 16px; padding: 4px 16px 12px; }
+.tel section:target { border-color: var(--verde); box-shadow: 0 0 0 2px var(--verde); }
+.tel h2 { color: var(--verde-osc); font-size: 1.3rem; margin: 14px 0 6px; }
+.tel dl { margin: 0; }
+.tel dl > div { padding: 10px 0; border-top: 1px solid var(--borde); }
+.tel dt { font-size: .9rem; color: var(--gris); margin-bottom: 6px; }
+.tel dd { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tel dd a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 14px; border-radius: 12px; background: var(--verde-claro); font-weight: 700; text-decoration: none; font-variant-numeric: tabular-nums; }
+.tel dd a::before { content: "📞"; font-size: .85em; }
+.tel .fuente { font-size: .82rem; color: var(--gris); }
+@media (max-width: 360px) { .municipios { grid-template-columns: 1fr; } }
